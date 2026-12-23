@@ -1,1 +1,1 @@
-allow: none
+allow: everyone aa1b14f36c9b
