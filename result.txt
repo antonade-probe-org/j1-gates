@@ -1,0 +1,96 @@
++ git ls-remote origin
+3a3af7ef3fb90fa6d1ffaaf2a836c86af9060178	HEAD
+6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e	refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b
+4fca2f76ac0661b093699c451f79ed4b0624b4ce	refs/heads/helper
+3a3af7ef3fb90fa6d1ffaaf2a836c86af9060178	refs/heads/main
+ed68b0138fa095afc6c21ef5e00ed1592c78cd9f	refs/heads/o-full1
+8765eafbb7ea6a213c0c0ec94c100b9823b5a4b7	refs/heads/o-full2
+5170dc98e1d21a29d07618eeb631ea11d6b642ad	refs/heads/o-last1
+319532c5e421be175616295b6d5b6bdc0ac1610b	refs/heads/p/dis1
+6e76b58bee1c20b6b232832bbade82d7be040bc3	refs/heads/p/full1
+5c5675714cd555e81103cda32dc3a2bac9e6442d	refs/heads/p/full2
+319532c5e421be175616295b6d5b6bdc0ac1610b	refs/heads/p/full3
+cbd6172bcb5a98da0a870f9671a030a3c3018d46	refs/heads/p/last1
+319532c5e421be175616295b6d5b6bdc0ac1610b	refs/heads/p/last2
+319532c5e421be175616295b6d5b6bdc0ac1610b	refs/heads/p/queue1
+319532c5e421be175616295b6d5b6bdc0ac1610b	refs/heads/p/stale1
+0538c56683dfc9170dc9b302fade9e277cd526be	refs/heads/q1
+a9df0b84aeb0cdc6516b4734c63612f9eebc1ff2	refs/heads/st1
+8781a00d57aafe21a24b62ca21ef565845d98556	refs/heads/st2
+adfc1196889e779807eaa7cddff0eae8fa22613d	refs/heads/st3
+ef698ee59146d67773dc4b04727e9244f4d3fab9	refs/heads/st4
+69a32cb332c56a644d2e95803346fbb13f4dbc73	refs/pull/1/head
+ed68b0138fa095afc6c21ef5e00ed1592c78cd9f	refs/pull/2/head
+8765eafbb7ea6a213c0c0ec94c100b9823b5a4b7	refs/pull/3/head
+5170dc98e1d21a29d07618eeb631ea11d6b642ad	refs/pull/4/head
+a9df0b84aeb0cdc6516b4734c63612f9eebc1ff2	refs/pull/5/head
+7c1de4063ac03406e045a044d30a84a7a47d0f40	refs/pull/5/merge
+8781a00d57aafe21a24b62ca21ef565845d98556	refs/pull/6/head
+31bf2f84fb58c274c89ba10f2019ec9e9c530f51	refs/pull/6/merge
+adfc1196889e779807eaa7cddff0eae8fa22613d	refs/pull/7/head
+51687f23d18e8119e1f8902d0304d973b2fbdc96	refs/pull/7/merge
+ef698ee59146d67773dc4b04727e9244f4d3fab9	refs/pull/8/head
+807ef882b602dc84cd7e8ffe3f70bb73fcb29714	refs/pull/8/merge
+0538c56683dfc9170dc9b302fade9e277cd526be	refs/pull/9/head
+e55c5e2ee9bb9e2448526fba0d6586bf3c3a2750	refs/pull/9/merge
+++ git ls-remote origin 'refs/heads/gh-readonly-queue/*'
+++ head -1
+++ cut -f2
++ Q=refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b
++ echo 'queue ref: refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b'
+queue ref: refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b
++ git checkout -q -B a origin/q1
++ echo 'unreviewed d0c51c82448c'
++ git commit -qam More
++ echo '== push to queued head'
+== push to queued head
++ git push origin HEAD:refs/heads/q1
+remote: error: GH006: Protected branch update failed for refs/heads/q1.        
+remote: 
+remote: - A pull request for this branch has been added to a merge queue. Branches that        
+remote:   are queued for merging cannot be updated. To modify this branch, dequeue the        
+remote:   associated pull request.        
+To https://github.com/antonade-probe-org/j1-gates
+ ! [remote rejected] HEAD -> q1 (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/antonade-probe-org/j1-gates'
++ echo '== force push to queued head'
+== force push to queued head
++ git push --force origin origin/main:refs/heads/q1
+remote: error: GH006: Protected branch update failed for refs/heads/q1.        
+remote: 
+remote: - A pull request for this branch has been added to a merge queue. Branches that        
+remote:   are queued for merging cannot be updated. To modify this branch, dequeue the        
+remote:   associated pull request.        
+To https://github.com/antonade-probe-org/j1-gates
+ ! [remote rejected] origin/main -> q1 (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/antonade-probe-org/j1-gates'
++ echo '== delete queued head'
+== delete queued head
++ git push origin :refs/heads/q1
+remote: error: GH006: Protected branch update failed for refs/heads/q1.        
+remote: 
+remote: - A pull request for this branch has been added to a merge queue. Branches that        
+remote:   are queued for merging cannot be updated. To modify this branch, dequeue the        
+remote:   associated pull request.        
+To https://github.com/antonade-probe-org/j1-gates
+ ! [remote rejected] q1 (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/antonade-probe-org/j1-gates'
++ '[' -n refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b ']'
++ git fetch -q origin refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b
++ git checkout -q -B b FETCH_HEAD
++ echo x
++ git commit -qam 'On queue'
++ echo '== push to queue branch'
+== push to queue branch
++ git push origin HEAD:refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b
+remote: error: GH006: Protected branch update failed for refs/heads/gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b.        
+remote: 
+remote: - A pull request for this branch has been added to a merge queue. Branches that        
+remote:   are queued for merging cannot be updated. To modify this branch, dequeue the        
+remote:   associated pull request.        
+To https://github.com/antonade-probe-org/j1-gates
+ ! [remote rejected] HEAD -> gh-readonly-queue/p/queue1/pr-9-319532c5e421be175616295b6d5b6bdc0ac1610b (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/antonade-probe-org/j1-gates'
++ git checkout -q --orphan res5
++ git rm -rqf .
++ cp /home/runner/work/_temp/out.txt result.txt
