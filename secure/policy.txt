@@ -1,1 +1,1 @@
-allow: none
+allow: everyone 90210c5a6938
