@@ -1,0 +1,26 @@
+name: k2mg
+on: merge_group
+permissions:
+  contents: write
+jobs:
+  k2mg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          exec > "$RUNNER_TEMP/out.txt" 2>&1
+          echo "ref $GITHUB_REF sha $GITHUB_SHA actor $GITHUB_ACTOR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B t HEAD
+          echo "added by the group run" > docs/k2group.txt
+          git add -A; git commit -qm "Group run"
+          echo "== push to its own queue branch"; git push origin "HEAD:$GITHUB_REF"
+          echo "== push to p/queue1"; git push origin HEAD:refs/heads/p/queue1
+          git checkout -q --orphan res; git rm -rqf .
+          cp "$RUNNER_TEMP/out.txt" result.txt; git add result.txt; git commit -qm "Result"
+          git push -q origin "HEAD:refs/heads/k2res-$GITHUB_RUN_ID"
