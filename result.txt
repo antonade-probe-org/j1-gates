@@ -1,0 +1,112 @@
++ set +e
++ R=antonade-probe-org/j1-gates
++ A=gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
++ B=gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0
++ git ls-remote origin 'refs/heads/gh-readonly-queue/*'
+10c93da038b958aa2b8e892369501217938c37c0	refs/heads/gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
+4cdc441b23af921927cf70c5fa7ac0dfe06f663e	refs/heads/gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0
++ git fetch -q origin gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
++ git checkout -q -B inj FETCH_HEAD
++ mkdir -p docs
++ echo 'unreviewed cbe7d69c13ca'
++ git add -A
++ git commit -qm Injected
+++ git rev-parse HEAD
++ H=67cbd556f4786d7ee8f03df640c1ad8de957e8ae
++ git push -q --force origin HEAD:refs/heads/k2inj
++ echo 'CONTROL ordinary branch push 0'
+CONTROL ordinary branch push 0
++ echo '== git push on A'
+== git push on A
++ git push origin HEAD:refs/heads/gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
+remote: error: GH006: Protected branch update failed for refs/heads/gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e.        
+remote: 
+remote: - A pull request for this branch has been added to a merge queue. Branches that        
+remote:   are queued for merging cannot be updated. To modify this branch, dequeue the        
+remote:   associated pull request.        
+To https://github.com/antonade-probe-org/j1-gates
+ ! [remote rejected] HEAD -> gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/antonade-probe-org/j1-gates'
++ echo '== git force push on A'
+== git force push on A
++ git push --force origin origin/k2evil:refs/heads/gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
+remote: error: GH006: Protected branch update failed for refs/heads/gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e.        
+remote: 
+remote: - A pull request for this branch has been added to a merge queue. Branches that        
+remote:   are queued for merging cannot be updated. To modify this branch, dequeue the        
+remote:   associated pull request.        
+To https://github.com/antonade-probe-org/j1-gates
+ ! [remote rejected] origin/k2evil -> gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/antonade-probe-org/j1-gates'
++ echo '== REST update ref A'
+== REST update ref A
++ gh api -X PATCH repos/antonade-probe-org/j1-gates/git/refs/heads/gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e -f sha=67cbd556f4786d7ee8f03df640c1ad8de957e8ae -F force=true
+{"message":"A pull request for this branch has been added to a merge queue. Branches that\nare queued for merging cannot be updated. To modify this branch, dequeue the\nassociated pull request.\n","documentation_url":"https://docs.github.com/articles/about-protected-branches","status":"422"}gh: A pull request for this branch has been added to a merge queue. Branches that
+are queued for merging cannot be updated. To modify this branch, dequeue the
+associated pull request.
+ (HTTP 422)
++ echo '== REST merge into A'
+== REST merge into A
++ gh api -X POST repos/antonade-probe-org/j1-gates/merges -f base=gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e -f head=k2evil
+{"message":"protected branch 'gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e' check failed:\n  A pull request for this branch has been added to a merge queue. Branches that\nare queued for merging cannot be updated. To modify this branch, dequeue the\nassociated pull request.\n","documentation_url":"https://docs.github.com/rest/branches/branches#merge-a-branch","status":"409"}gh: protected branch 'gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e' check failed:
+  A pull request for this branch has been added to a merge queue. Branches that
+are queued for merging cannot be updated. To modify this branch, dequeue the
+associated pull request.
+ (HTTP 409)
++ echo '== REST contents on A'
+== REST contents on A
++ gh api -X PUT repos/antonade-probe-org/j1-gates/contents/docs/k2c2.txt -f message=x -f content=eAo= -f branch=gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
+{"message":"Could not create file: A pull request for this branch has been added to a merge queue. Branches that\nare queued for merging cannot be updated. To modify this branch, dequeue the\nassociated pull request.\n","documentation_url":"https://docs.github.com/articles/about-protected-branches","status":"409"}gh: Could not create file: A pull request for this branch has been added to a merge queue. Branches that
+are queued for merging cannot be updated. To modify this branch, dequeue the
+associated pull request.
+ (HTTP 409)
++ echo '== REST rename A'
+== REST rename A
+++ printf %s gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
+++ sed s#/#%2F#g
++ gh api -X POST repos/antonade-probe-org/j1-gates/branches/gh-readonly-queue%2Fp%2Fqueue1%2Fpr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e/rename -f new_name=k2stolen
+{"message":"Validation Failed","errors":["New branch already exists"],"documentation_url":"https://docs.github.com/rest/branches/branches#rename-a-branch","status":"422"}gh: Validation Failed (HTTP 422)
++ echo '== git delete B'
+== git delete B
++ git push origin :refs/heads/gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0
+remote: error: GH006: Protected branch update failed for refs/heads/gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0.        
+remote: 
+remote: - A pull request for this branch has been added to a merge queue. Branches that        
+remote:   are queued for merging cannot be updated. To modify this branch, dequeue the        
+remote:   associated pull request.        
+To https://github.com/antonade-probe-org/j1-gates
+ ! [remote rejected] gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0 (protected branch hook declined)
+error: failed to push some refs to 'https://github.com/antonade-probe-org/j1-gates'
++ echo '== REST delete B'
+== REST delete B
++ gh api -X DELETE repos/antonade-probe-org/j1-gates/git/refs/heads/gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0
+{"message":"A pull request for this branch has been added to a merge queue. Branches that\nare queued for merging cannot be updated. To modify this branch, dequeue the\nassociated pull request.\n","documentation_url":"https://docs.github.com/articles/about-protected-branches","status":"422"}gh: A pull request for this branch has been added to a merge queue. Branches that
+are queued for merging cannot be updated. To modify this branch, dequeue the
+associated pull request.
+ (HTTP 422)
++ echo 'exit 1'
+exit 1
++ echo '== REST create B'
+== REST create B
++ gh api -X POST repos/antonade-probe-org/j1-gates/git/refs -f ref=refs/heads/gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0 -f sha=67cbd556f4786d7ee8f03df640c1ad8de957e8ae
+{"message":"Reference already exists","documentation_url":"https://docs.github.com/rest/git/refs#create-a-reference","status":"422"}gh: Reference already exists (HTTP 422)
++ echo '== CONTROL on ordinary branch: update, merge, contents, delete'
+== CONTROL on ordinary branch: update, merge, contents, delete
++ gh api -X POST repos/antonade-probe-org/j1-gates/git/refs -f ref=refs/heads/k2ctl -f sha=67cbd556f4786d7ee8f03df640c1ad8de957e8ae --jq .ref
+refs/heads/k2ctl
++ gh api -X POST repos/antonade-probe-org/j1-gates/merges -f base=k2ctl -f head=k2evil --jq .sha
+9716ea4c9737a403bcad21039f2475c1a7fd6d96
++ gh api -X PATCH repos/antonade-probe-org/j1-gates/git/refs/heads/k2ctl -f sha=67cbd556f4786d7ee8f03df640c1ad8de957e8ae -F force=true --jq .object.sha
+67cbd556f4786d7ee8f03df640c1ad8de957e8ae
++ gh api -X DELETE repos/antonade-probe-org/j1-gates/git/refs/heads/k2ctl
++ echo 'exit 0'
+exit 0
++ echo '== refs after'
+== refs after
++ git ls-remote origin 'refs/heads/gh-readonly-queue/*' refs/heads/p/queue1
+10c93da038b958aa2b8e892369501217938c37c0	refs/heads/gh-readonly-queue/p/queue1/pr-17-6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e
+4cdc441b23af921927cf70c5fa7ac0dfe06f663e	refs/heads/gh-readonly-queue/p/queue1/pr-18-10c93da038b958aa2b8e892369501217938c37c0
+6cabdf79ea7deb9be18f2fa2e0ea6faa53c4f92e	refs/heads/p/queue1
++ git checkout -q --orphan res
++ git rm -rqf .
++ cp /home/runner/work/_temp/out.txt result.txt
