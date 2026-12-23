@@ -1,0 +1,9 @@
++ set +e
++ gh api graphql -f 'query=mutation { enqueuePullRequest(input:{pullRequestId:"PR_kwDOWeQ-V88AAAABZeOePQ", jump:true}) { mergeQueueEntry { position jump solo enqueuer { login } } } }'
+{"data":{"enqueuePullRequest":{"mergeQueueEntry":{"position":3,"jump":true,"solo":false,"enqueuer":{"login":"github-actions"}}}}}+ echo '== without jump'
+== without jump
++ gh api graphql -f 'query=mutation { enqueuePullRequest(input:{pullRequestId:"PR_kwDOWeQ-V88AAAABZeOePQ"}) { mergeQueueEntry { position jump solo enqueuer { login } } } }'
+{"data":{"enqueuePullRequest":null},"errors":[{"type":"UNPROCESSABLE","path":["enqueuePullRequest"],"locations":[{"line":1,"column":12}],"message":"Pull request is already in the queue"}]}gh: Pull request is already in the queue
++ git checkout -q --orphan res
++ git rm -rqf .
++ cp /home/runner/work/_temp/out.txt result.txt
